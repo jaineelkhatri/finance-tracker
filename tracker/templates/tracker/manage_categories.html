@@ -1,0 +1,31 @@
+{% extends 'tracker/base.html' %}
+
+{% block content %}
+<div class="max-w-xl mx-auto">
+    <h1 class="text-2xl font-bold text-white mb-6">Manage Categories</h1>
+
+    <!-- Add Category Form -->
+    <div class="card bg-gray-800 shadow-xl mb-6">
+        <div class="card-body">
+            <h2 class="card-title text-white">Add User Category</h2>
+            <form hx-post="{% url 'manage-categories' %}" hx-target="#category-list" hx-swap="innerHTML"
+                class="flex gap-2">
+                {% csrf_token %}
+                <input type="text" name="name" placeholder="Category Name (e.g., Gym)"
+                    class="input input-bordered w-full" required />
+                <button type="submit" class="btn btn-info text-white">Add</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Category List -->
+    <div class="card bg-gray-800 shadow-xl">
+        <div class="card-body">
+            <h2 class="card-title text-white mb-4">Your Categories</h2>
+            <div id="category-list">
+                {% include 'tracker/partials/category-list.html' %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

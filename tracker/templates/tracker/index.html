@@ -1,0 +1,97 @@
+{% extends 'tracker/base.html' %}
+
+
+{% block content %}
+
+<h1 class="mt-4 mb-6 text-2xl leading-none tracking-tight text-white md:text-3xl lg:text-4xl">
+    Welcome {{ user.username }} to the Personal Finance Tracker
+</h1>
+
+
+{% if user.is_authenticated %}
+
+<!-- Summary Stats -->
+<div class="stats stats-vertical lg:stats-horizontal shadow bg-gray-800 text-white w-full mb-6">
+
+    <div class="stat">
+        <div class="stat-title text-gray-400">Total Balance</div>
+        <div class="stat-value text-primary">₹ {{ net_income }}</div>
+    </div>
+
+    <div class="stat">
+        <div class="stat-title text-gray-400">Income</div>
+        <div class="stat-value text-secondary">₹ {{ total_income }}</div>
+    </div>
+
+    <div class="stat">
+        <div class="stat-title text-gray-400">Expenses</div>
+        <div class="stat-value text-accent">₹ {{ total_expenses }}</div>
+    </div>
+
+</div>
+
+<!-- Main Content Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+    <!-- Left Column: Chart -->
+    <div class="card bg-gray-800 shadow-xl">
+        <div class="card-body">
+            <h2 class="card-title text-white mb-4">Income vs Expenses</h2>
+            <div class="w-full h-full">
+                {{ income_expense_barchart|safe }}
+            </div>
+            <div class="card-actions justify-end mt-4">
+                <a href="{% url 'transactions-charts' %}" class="btn btn-sm btn-outline btn-info">View All Charts</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column: Recent Transactions -->
+    <div class="card bg-gray-800 shadow-xl">
+        <div class="card-body">
+            <h2 class="card-title text-white mb-4">Recent Activity</h2>
+
+            {% if recent_transactions %}
+            <div class="overflow-x-auto">
+                <table class="table text-gray-300">
+                    <!-- head -->
+                    <thead>
+                        <tr class="text-gray-400">
+                            <th>Date</th>
+                            <th>Category</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for transaction in recent_transactions %}
+                        <tr class="hover:bg-gray-700">
+                            <td>{{ transaction.date }}</td>
+                            <td>{{ transaction.category }}</td>
+                            <td
+                                class="font-bold {% if transaction.type == 'income' %}text-success{% else %}text-error{% endif %}">
+                                ₹ {{ transaction.amount }}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="text-gray-500 italic">No recent transactions found.</p>
+            {% endif %}
+
+            <div class="card-actions justify-end mt-4">
+                <a href="{% url 'transactions-list' %}" class="btn btn-sm btn-primary">View All</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% else %}
+
+{% endif %}
+
+
+<!-- <p class="text-white"></p> -->
+
+{% endblock content %}

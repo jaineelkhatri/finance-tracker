@@ -1,0 +1,28 @@
+<div role="alert"
+  class="alert {% if errors %}alert-error bg-red-100 border-red-400 text-red-700{% else %}alert-info{% endif %}">
+  <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+      d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+  </svg>
+  <div>
+    <span class="font-bold">{{ message }}</span>
+    {% if errors %}
+    <ul class="mt-2 list-disc pl-5 text-sm">
+      {% for error in errors %}
+      <li>{{ error }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+</div>
+
+<div class="mt-4">
+  <button class="bg-green-600 text-black py-2 px-4 rounded hover:bg-green-700 hover:shadow-md transition duration-300"
+    hx-get="{% url 'create-transaction' %}" hx-target="#transaction-block">
+    Add another
+  </button>
+  <button class="bg-green-600 text-black py-2 px-4 rounded hover:bg-green-700 hover:shadow-md transition duration-300"
+    hx-get="{% url 'transactions-list' %}" hx-target="#transaction-block">
+    View transactions
+  </button>
+</div>
